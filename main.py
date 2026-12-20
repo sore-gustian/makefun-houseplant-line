@@ -15,12 +15,19 @@ LINE = (
 )
 
 
+def validate(line: str) -> str:
+    """Gate-check Fernie's line before it leaves the shelf."""
+    cleaned = line.strip()
+    assert cleaned == line, "no stray whitespace around the resignation"
+    assert 1 <= len(cleaned) <= 160, len(cleaned)
+    assert "\n" not in cleaned and "\r" not in cleaned
+    return cleaned
+
+
 def main() -> None:
-    assert 1 <= len(LINE) <= 160, len(LINE)
-    assert "\n" not in LINE
     output = Path("/output/entry.txt")
     output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(LINE + "\n", encoding="utf-8")
+    output.write_text(validate(LINE) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
